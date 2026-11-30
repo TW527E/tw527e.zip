@@ -63,18 +63,13 @@ import Icon from "./Icon.astro";
     min-width: 0;
   }
 
-  /* Logo 是很淡的粉藍色，墊一個白色圓底才看得清楚 */
+  /* 新 Logo 自帶白色貼紙描邊，不用再墊白底 */
   .mc__logo {
     display: grid;
     flex: none;
     place-items: center;
     width: 64px;
     height: 64px;
-    border-radius: 50%;
-    background: rgb(255 255 255 / 0.92);
-    box-shadow:
-      0 0 0 1px var(--edge-dim),
-      0 6px 18px rgb(20 40 80 / 0.12);
     transition: transform 0.6s var(--spring);
   }
 
@@ -84,8 +79,9 @@ import Icon from "./Icon.astro";
   }
 
   .mc__logo img {
-    width: 52px;
-    height: 52px;
+    width: 64px;
+    height: 64px;
+    filter: drop-shadow(0 4px 10px rgb(20 40 80 / 0.15));
   }
 
   .mc__text {
@@ -218,8 +214,8 @@ import Icon from "./Icon.astro";
     }
 
     .mc__logo img {
-      width: 42px;
-      height: 42px;
+      width: 52px;
+      height: 52px;
     }
   }
 </style>
