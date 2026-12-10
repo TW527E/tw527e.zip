@@ -19,7 +19,7 @@
     "dev:api": "wrangler dev --port 8788"
   },
   "dependencies": {
-    "astro": "^7.4.4",
+    "astro": "^7.4.7",
     "lucide-static": "^1.66.0",
     "simple-icons": "^16.36.0"
   },
