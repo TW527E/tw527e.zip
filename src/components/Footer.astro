@@ -8,21 +8,21 @@ const years = year > startYear ? `${startYear}–${year}` : `${startYear}`;
 ---
 
 <footer class="footer">
-  <p class="footer__pill glass glass--clear">
-    <span data-cursor>© {years} {site.name}<span class="latin" lang="en"> {site.nameLatin}</span></span>
+  <p class="footer__pill lg-glass lg-glass--clear">
+    <span data-lg-cursor>© {years} {site.name}<span class="latin" lang="en"> {site.nameLatin}</span></span>
     <span aria-hidden="true">·</span>
     <a href={site.repo} target="_blank" rel="noopener noreferrer">原始碼</a>
     <span aria-hidden="true">·</span>
-    <span data-cursor>v{__APP_VERSION__}</span>
+    <span data-lg-cursor>v{__APP_VERSION__}</span>
     <span class="footer__icp-sep" aria-hidden="true">·</span>
     <a class="footer__icp" href={`https://icp.gov.moe/?keyword=${site.moeIcp}`} target="_blank" rel="noopener noreferrer">萌ICP备{site.moeIcp}号</a>
   </p>
   <div class="footer__btns">
-    <a class="footer__round glass glass--clear" href={site.coffee} target="_blank" rel="noopener noreferrer" aria-label="請我喝杯咖啡" title="請我喝杯咖啡">
+    <a class="footer__round lg-glass lg-glass--clear" href={site.coffee} target="_blank" rel="noopener noreferrer" aria-label="請我喝杯咖啡" title="請我喝杯咖啡">
       <Icon name="Coffee" />
     </a>
-    <!-- 跑不動會自動換成輕量模式（scripts/perf.ts），被誤判或想省電時可以自己切換 -->
-    <button class="footer__round glass glass--clear" type="button" data-lite-toggle aria-label="輕量模式" aria-pressed="false" title="輕量模式：關">
+    <!-- 由函式庫切換：跑不動會自動換成輕量模式，被誤判或想省電時可以自己切換；關掉後回到自動 -->
+    <button class="footer__round lg-glass lg-glass--clear" type="button" data-lg-lite-toggle data-lg-title-on="輕量模式：開" data-lg-title-off="輕量模式：關" aria-label="輕量模式：關" aria-pressed="false" title="輕量模式：關">
       <Icon name="Feather" />
     </button>
   </div>

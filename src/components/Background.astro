@@ -2,74 +2,14 @@
 // 背景圖層：只負責「好看」，載入成功與否都不會擋住內容
 ---
 
-<div class="bg" aria-hidden="true">
-  <img class="bg__img" id="bg-img" alt="" decoding="async" />
-  <div class="bg__scrim"></div>
+<div class="lg-bg" aria-hidden="true">
+  <img class="lg-bg__img" id="bg-img" alt="" decoding="async" />
+  <div class="lg-bg__scrim"></div>
 </div>
 
 <style>
-  /*
-   * iOS 26 起的 Safari：網址列是浮在畫面上的半透明玻璃。
-   * - 貼著底部（bottom: 0）的 fixed 元素會被放在網址列「上面」，網址列後面就沒有背景。
-   *   所以不設 bottom，改用 100lvh（網址列收起來時的高度），讓背景一路延伸到網址列後面。
-   * - Safari 會拿貼邊 fixed 元素「自己的」底色去填網址列那一塊，所以 .bg 本身保持透明，
-   *   底色放在 ::before（Safari 不看偽元素），網址列才會透出背景圖。
-   */
-  .bg {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 100vh;
-    height: 100lvh;
-    z-index: -1;
-    overflow: hidden;
-  }
-
-  /* 圖片還沒來、或全部失敗時看到的底色 */
-  .bg::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: var(--page);
-  }
-
-  .bg__img {
-    position: absolute;
-    inset: -4%;
-    width: 108%;
-    height: 108%;
-    object-fit: cover;
+  :global(body.view-bg) .lg-bg__scrim {
     opacity: 0;
-    transition: opacity 0.8s var(--ease);
-    /*
-     * 背景慢慢漂移，玻璃邊緣的折射才會跟著流動（keyframes 在 global.css）。
-     * 背景一動，上面每張玻璃卡片的模糊都要重算，所以一秒只動 3 次（50 秒 150 步），
-     * 每次移動不到 1px，看起來一樣順，但省下大部分的重算。背景副本也要用一樣的設定才會對齊。
-     */
-    animation: bg-drift 50s steps(150) infinite alternate;
-    will-change: transform;
-  }
-
-  .bg__img.is-loaded {
-    opacity: 1;
-  }
-
-  .bg__scrim {
-    position: absolute;
-    inset: 0;
-    background: var(--scrim);
-    transition: opacity 0.5s var(--ease);
-  }
-
-  :global(body.view-bg) .bg__scrim {
-    opacity: 0;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .bg__img {
-      animation: none;
-    }
   }
 </style>
 

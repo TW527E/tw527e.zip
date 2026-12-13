@@ -7,8 +7,8 @@ import BrandIcon from "./BrandIcon.astro";
 import CopyButton from "./CopyButton.astro";
 ---
 
-<section class="profile glass glass--clear rise" data-refract aria-labelledby="profile-name">
-  <Image class="avatar" data-cursor src={avatar} alt={`${site.name}的頭像`} width={224} height={224} loading="eager" fetchpriority="high" />
+<section class="profile lg-glass lg-glass--clear rise" data-lg-refract aria-labelledby="profile-name">
+  <Image class="avatar" data-lg-cursor src={avatar} alt={`${site.name}的頭像`} width={224} height={224} loading="eager" fetchpriority="high" />
 
   <h1 id="profile-name" class="name">
     <span class="name__zh">{site.name}</span>
@@ -18,7 +18,7 @@ import CopyButton from "./CopyButton.astro";
   <p class="intro">{site.intro}</p>
 
   <ul class="tags" aria-label="關於我">
-    {site.tags.map((tag) => <li class="tile" data-cursor>{tag}</li>)}
+    {site.tags.map((tag) => <li class="tile" data-lg-cursor>{tag}</li>)}
   </ul>
 
   <ul class="social" aria-label="我的社群帳號">

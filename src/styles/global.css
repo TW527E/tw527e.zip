@@ -1,23 +1,9 @@
+@import "@tw527e/liquid-glass/style.css";
+
 @font-face {
   font-family: "Pacifico";
   src: url("/fonts/pacifico-subset.woff2") format("woff2");
   font-display: swap;
-}
-
-/*
- * 光源在卡片裡的位置（scripts/pointer-light.ts 寫在每張 .glass 上）。
- * 不往下繼承：改了只有卡片自己要重算樣式，裡面的東西不用跟著重算。
- */
-@property --mx {
-  syntax: "<length-percentage>";
-  inherits: false;
-  initial-value: 30%;
-}
-
-@property --my {
-  syntax: "<length-percentage>";
-  inherits: false;
-  initial-value: 12%;
 }
 
 :root {
@@ -32,24 +18,19 @@
   --accent-soft: rgb(156 63 20 / 0.12);
   --focus: #9c3f14;
   --selection: rgb(20 22 28 / 0.14);
-  --page: #dfe7f2;
-  --scrim: rgb(255 255 255 / 0.06);
-  --glass: rgb(255 255 255 / 0.38);
-  --glass-clear: rgb(255 255 255 / 0.24);
-  --glass-solid: #f5f6f9;
+  --lg-cursor-z: 50;
+  --lg-pointer: rgb(255 255 255 / 0.1);
+  --lg-pointer-edge: rgb(255 255 255 / 0.12);
+  --lg-pointer-beam: rgb(20 22 28 / 0.5);
+  --lg-pointer-snap-edge: rgb(255 255 255 / 0.55);
   --inner: rgb(255 255 255 / 0.4);
   --inner-hover: rgb(255 255 255 / 0.58);
-  --edge: rgb(255 255 255 / 0.85);
-  --edge-dim: rgb(255 255 255 / 0.4);
-  --rim: rgb(255 255 255 / 1);
-  --sheen: rgb(255 255 255 / 0.32);
   --track: rgb(20 22 28 / 0.12);
   --ring: rgb(255 255 255 / 0.75);
-  --shadow: 0 14px 44px rgb(20 40 80 / 0.16);
   --font-sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-script: "Pacifico", var(--font-sans);
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease: var(--lg-ease);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -67,20 +48,12 @@
     --accent-soft: rgb(255 178 125 / 0.16);
     --focus: #ffb27d;
     --selection: rgb(255 255 255 / 0.22);
-    --page: #11131b;
-    --scrim: rgb(5 6 12 / 0.3);
-    --glass: rgb(18 18 26 / 0.4);
-    --glass-clear: rgb(18 18 26 / 0.28);
-    --glass-solid: #1b1c24;
+    --lg-pointer-beam: rgb(255 255 255 / 0.6);
+    --lg-pointer-snap-edge: rgb(255 255 255 / 0.35);
     --inner: rgb(255 255 255 / 0.07);
     --inner-hover: rgb(255 255 255 / 0.12);
-    --edge: rgb(255 255 255 / 0.3);
-    --edge-dim: rgb(255 255 255 / 0.08);
-    --rim: rgb(255 255 255 / 0.65);
-    --sheen: rgb(255 255 255 / 0.1);
     --track: rgb(255 255 255 / 0.16);
     --ring: rgb(255 255 255 / 0.22);
-    --shadow: 0 14px 44px rgb(0 0 0 / 0.4);
   }
 }
 
@@ -94,20 +67,12 @@
   --accent-soft: rgb(255 178 125 / 0.16);
   --focus: #ffb27d;
   --selection: rgb(255 255 255 / 0.22);
-  --page: #11131b;
-  --scrim: rgb(5 6 12 / 0.3);
-  --glass: rgb(18 18 26 / 0.4);
-  --glass-clear: rgb(18 18 26 / 0.28);
-  --glass-solid: #1b1c24;
+  --lg-pointer-beam: rgb(255 255 255 / 0.6);
+  --lg-pointer-snap-edge: rgb(255 255 255 / 0.35);
   --inner: rgb(255 255 255 / 0.07);
   --inner-hover: rgb(255 255 255 / 0.12);
-  --edge: rgb(255 255 255 / 0.3);
-  --edge-dim: rgb(255 255 255 / 0.08);
-  --rim: rgb(255 255 255 / 0.65);
-  --sheen: rgb(255 255 255 / 0.1);
   --track: rgb(255 255 255 / 0.16);
   --ring: rgb(255 255 255 / 0.22);
-  --shadow: 0 14px 44px rgb(0 0 0 / 0.4);
 }
 
 *,
@@ -119,15 +84,12 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  /* 瀏覽器原生的回彈關掉，改用 scripts/overscroll.ts 自己做：原生的回彈玻璃和游標會對不上 */
-  overscroll-behavior-y: none;
 }
 
 body {
   margin: 0;
   min-height: 100dvh;
-  overscroll-behavior-y: none;
-  background: var(--page);
+  background: var(--lg-page);
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 16px;
@@ -187,7 +149,7 @@ ul {
   z-index: 100;
   padding: 8px 14px;
   border-radius: 999px;
-  background: var(--glass-solid);
+  background: var(--lg-glass-solid);
   color: var(--text);
   transform: translateY(-200%);
 }
@@ -196,243 +158,10 @@ ul {
   transform: none;
 }
 
-/* ---------- Liquid glass ---------- */
-
-.glass {
-  --blur: 14px;
-  position: relative;
-  isolation: isolate;
-  background-color: var(--glass);
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
-  backdrop-filter: blur(var(--blur)) saturate(180%);
-  box-shadow:
-    var(--shadow),
-    inset 0 1px 0 var(--edge),
-    inset 0 -1px 0 var(--edge-dim);
-}
-
-/* 清透玻璃：模糊很輕，讓背景和折射看得見 */
-.glass--clear {
-  --blur: 4px;
-  background-color: var(--glass-clear);
-}
-
-/* 高光畫在 ::before / ::after 上，光源位置要從卡片拿 */
-.glass::before,
-.glass::after {
-  --mx: inherit;
-  --my: inherit;
-}
-
-/* 邊緣高光：跟著光源跑的亮邊 + 上亮下暗的描邊 */
-.glass::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  border-radius: inherit;
-  padding: 1.5px;
-  pointer-events: none;
-  background:
-    radial-gradient(260px circle at var(--mx) var(--my), var(--rim), transparent 70%),
-    linear-gradient(160deg, var(--edge), var(--edge-dim) 38%, var(--edge-dim) 62%, var(--edge));
-  -webkit-mask:
-    linear-gradient(#000 0 0) content-box,
-    linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask:
-    linear-gradient(#000 0 0) content-box exclude,
-    linear-gradient(#000 0 0);
-}
-
-/* 表面反光 */
-.glass::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  border-radius: inherit;
-  pointer-events: none;
-  background: radial-gradient(520px circle at var(--mx) var(--my), var(--sheen), transparent 65%);
-}
-
-/* 邊緣折射（scripts/liquid.ts 依卡片尺寸產生濾鏡，產生好才會加上 data-refract-ready） */
-
-/* 沒有 WebGL 時的備案。Chromium：backdrop-filter 直接引用 SVG 濾鏡 */
-.liquid--backdrop .glass[data-refract-ready] {
-  -webkit-backdrop-filter: var(--refract) blur(var(--blur)) saturate(180%);
-  backdrop-filter: var(--refract) blur(var(--blur)) saturate(180%);
-}
-
-/* Safari、Firefox：卡片裡放一份對齊畫面的背景副本，折射和模糊都套在副本上 */
-.liquid--mirror .glass[data-refract-ready] {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-/* WebGL 版（scripts/liquid-gl.ts）：霧面和邊緣折射都畫在卡片裡，卡片本身不用 backdrop-filter */
-.liquid--gl .glass[data-refract-ready] {
-  -webkit-backdrop-filter: none;
-  backdrop-filter: none;
-}
-
-.refract-mirror__gl {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  transition: opacity 0.3s var(--ease);
-}
-
-/* 手機捲動的時候邊緣那層先淡出（scripts/liquid-gl.ts） */
-.is-scrolling .refract-mirror:not([data-opaque]) > .refract-mirror__gl {
-  opacity: 0;
-  transition-duration: 0.12s;
-}
-
-/* 霧面那層要固定在畫面上（position: fixed），所以這層不能有 transform；形狀用 clip-path 裁 */
-.liquid--gl .refract-mirror {
-  will-change: auto;
-}
-
-/* 事先模糊好的背景，位置、大小、漂移都跟 .bg 一樣（components/Background.astro） */
-.refract-frost {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 100vh;
-  height: 100lvh;
-  overflow: hidden;
-}
-
-.refract-frost__img {
-  position: absolute;
-  inset: -4%;
-  width: 108%;
-  height: 108%;
-  object-fit: cover;
-  opacity: 0;
-  transition: opacity 0.8s var(--ease);
-  animation: bg-drift 50s steps(150) infinite alternate;
-  will-change: transform;
-}
-
-.refract-frost__img.is-loaded {
-  opacity: 1;
-}
-
-.refract-frost__scrim {
-  position: absolute;
-  inset: 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .refract-frost__img {
-    animation: none;
-  }
-}
-
-.refract-mirror {
-  display: none;
-  position: absolute;
-  inset: 0;
-  z-index: -2;
-  overflow: hidden;
-  border-radius: inherit;
-  pointer-events: none;
-  /* 卡片的底色會被副本蓋住，所以在副本上面再疊一次 */
-  background-color: inherit;
-  /* 自己一層：卡片上的字、按鈕、游標重畫時，Safari 才不用跟著重跑折射濾鏡 */
-  will-change: transform;
-}
-
-.refract-mirror::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-color: inherit;
-}
-
-.glass[data-refract-ready] > .refract-mirror {
-  display: block;
-}
-
-/* 輕量模式（scripts/perf.ts）：跑不動的裝置不做折射，只留一般的毛玻璃。
-   底下先換回毛玻璃，副本再慢慢淡出，才不會閃一下 */
-.lite.liquid .glass[data-refract-ready] {
-  -webkit-backdrop-filter: blur(var(--blur)) saturate(180%);
-  backdrop-filter: blur(var(--blur)) saturate(180%);
-}
-
-.lite .glass > .refract-mirror {
-  opacity: 0;
-  visibility: hidden;
-  transition:
-    opacity 0.6s var(--ease),
-    visibility 0s 0.6s;
-}
-
-/* 比卡片大一圈，模糊的邊緣會落在被裁掉的地方。模糊和折射在 SVG 濾鏡裡做，這裡只負責飽和度 */
-.refract-mirror__box {
-  position: absolute;
-  top: -40px;
-  left: -40px;
-  overflow: hidden;
-  filter: saturate(180%);
-}
-
-.refract-mirror__page {
-  fill: var(--page);
-}
-
-.refract-mirror__img {
-  opacity: 0;
-  transition: opacity 0.8s var(--ease);
-  /* 百分比以圖片自己的大小、中心點算，跟 .bg__img 一樣 */
-  transform-box: fill-box;
-  transform-origin: center;
-  /* 跟 .bg__img 一樣一秒只動 3 次（見 components/Background.astro） */
-  animation: bg-drift 50s steps(150) infinite alternate;
-}
-
-/* 跟真正的背景一起淡入 */
-.refract-mirror__img.is-loaded {
-  opacity: 1;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .refract-mirror__img {
-    animation: none;
-  }
-}
-
-.refract-mirror__scrim {
-  fill: var(--scrim);
-}
-
-/* 背景慢慢漂移（components/Background.astro 和背景副本共用） */
-@keyframes bg-drift {
-  from {
-    transform: scale(1.02) translate3d(-1.2%, -0.6%, 0);
-  }
-  to {
-    transform: scale(1.09) translate3d(1.2%, 0.9%, 0);
-  }
-}
-
-/* 手機：統一用霧面玻璃（設計稿手機版的樣子） */
-@media (max-width: 959px) {
-  .glass--clear {
-    --blur: 12px;
-    background-color: var(--glass);
-  }
-}
-
 /* 卡片裡的小方塊 */
 .tile {
   background: var(--inner);
-  box-shadow: inset 0 0 0 1px var(--edge-dim);
+  box-shadow: inset 0 0 0 1px var(--lg-edge-dim);
   transition:
     transform 0.5s var(--spring),
     background-color 0.25s var(--ease);
@@ -551,144 +280,22 @@ button.tile:active {
   }
 }
 
-/* 使用者希望減少透明度 → 改成實心卡片 */
-@media (prefers-reduced-transparency: reduce) {
-  .glass,
-  .glass--clear,
-  .liquid .glass[data-refract-ready],
-  .lite.liquid .glass[data-refract-ready] {
-    background-color: var(--glass-solid);
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-  }
-
-  .glass::after,
-  .refract-mirror {
-    display: none !important;
-  }
+/* 游標沿用本站較淡的反光和無描邊的文字游標 */
+.lg-cursor,
+.lg-cursor::after {
+  transition-duration: 0.25s;
 }
 
-@media (prefers-contrast: more) {
-  .glass {
-    background-color: var(--glass-solid);
-  }
+.lg-cursor::after {
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.2), transparent 48%);
 }
 
-/* ---------- 仿 iPadOS 的游標（scripts/cursor.ts） ---------- */
-
-:root {
-  --pointer: rgb(255 255 255 / 0.1);
-  --pointer-snap: rgb(20 22 28 / 0.12);
-  --pointer-wide: rgb(20 22 28 / 0.05);
-  --pointer-beam: rgb(20 22 28 / 0.5);
-  --pointer-edge: rgb(255 255 255 / 0.12);
-  --pointer-snap-edge: rgb(255 255 255 / 0.55);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --pointer-snap: rgb(255 255 255 / 0.18);
-    --pointer-wide: rgb(255 255 255 / 0.07);
-    --pointer-beam: rgb(255 255 255 / 0.6);
-    --pointer-snap-edge: rgb(255 255 255 / 0.35);
-  }
-}
-
-:root[data-theme="dark"] {
-  --pointer-snap: rgb(255 255 255 / 0.18);
-  --pointer-wide: rgb(255 255 255 / 0.07);
-  --pointer-beam: rgb(255 255 255 / 0.6);
-  --pointer-snap-edge: rgb(255 255 255 / 0.35);
-}
-
-/* 尺寸、圓角、位置都由 JS 每一幀更新，這裡只管外觀 */
-.cursor-ring {
-  /* 跟下面的模糊用同一組濾鏡、但都不起作用，切換時才不用重建 */
-  --pointer-no-blur: blur(0) saturate(100%) brightness(1);
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 50;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  /* 不畫描邊，只留幾乎看不到的內緣 */
-  background: var(--pointer);
-  box-shadow:
-    inset 0 0 0 1px var(--pointer-edge),
-    0 2px 10px rgb(0 0 0 / 0.08);
-  -webkit-backdrop-filter: blur(3px) saturate(160%) brightness(1.05);
-  backdrop-filter: blur(3px) saturate(160%) brightness(1.05);
-  opacity: 0;
-  pointer-events: none;
-  /* 一直待在自己的一層：游標移動、變形時不用重畫底下的卡片（Safari 重畫卡片要重跑折射濾鏡） */
-  will-change: transform;
-  transition:
-    opacity 0.25s var(--ease),
-    background-color 0.25s var(--ease),
-    box-shadow 0.25s var(--ease);
-}
-
-/* 吸附之後的玻璃反光：上半部一層淡淡的光（畫上去的，不即時算底下的畫面） */
-.cursor-ring::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: linear-gradient(180deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0) 48%);
-  opacity: 0;
-  transition: opacity 0.25s var(--ease);
-}
-
-.cursor-ring.is-visible {
-  opacity: 1;
-}
-
-/* 吸附在按鈕上：變成按鈕形狀、浮在上面的一層玻璃。
-   高光和彩色的邊（像玻璃邊緣的色散）都是畫上去的；不模糊，免得按鈕上的字糊掉 */
-.cursor-ring.is-snapped {
-  background: var(--pointer-snap);
-  box-shadow:
-    inset 0 1px 0 var(--pointer-snap-edge),
-    inset 0 -1px 1px rgb(0 0 0 / 0.06),
-    inset 1px 0 0 rgb(255 120 160 / 0.18),
-    inset -1px 0 0 rgb(110 170 255 / 0.18),
-    inset 0 0 0 1px var(--pointer-edge),
-    0 6px 18px rgb(0 0 0 / 0.14);
-  /* 不模糊，但不寫 none：在有和沒有濾鏡之間切換，Safari 每次都要重建這一層，快速移動時會卡 */
-  -webkit-backdrop-filter: var(--pointer-no-blur);
-  backdrop-filter: var(--pointer-no-blur);
-}
-
-.cursor-ring.is-snapped::after {
-  opacity: 1;
-}
-
-/* 在文字上：變成一條跟那一行一樣高的直線 */
-.cursor-ring.is-text {
-  background: var(--pointer-beam);
-  box-shadow: none;
-  -webkit-backdrop-filter: var(--pointer-no-blur);
-  backdrop-filter: var(--pointer-no-blur);
-}
-
-/* 大卡片：整張卡片亮一層，淡一點，不要蓋過卡片上的字 */
-.cursor-ring.is-snapped.is-wide {
-  background: var(--pointer-wide);
-  box-shadow:
-    inset 0 1px 0 var(--pointer-snap-edge),
-    inset 0 0 0 1px var(--pointer-edge);
-}
-
-.cursor-ring.is-snapped.is-wide::after {
+.lg-cursor.is-snapped.is-wide::after {
   opacity: 0.5;
 }
 
-.refract-defs {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
+.lg-cursor.is-text {
+  box-shadow: none;
 }
 
 /* ---------- 彩蛋：連點頭像三下（scripts/avatar-egg.ts） ---------- */
@@ -783,7 +390,7 @@ button.tile:active {
   margin: 0;
   padding: 8px 14px;
   border-radius: 999px;
-  background: var(--glass-solid);
+  background: var(--lg-glass-solid);
   box-shadow:
     inset 0 0 0 1px var(--track),
     0 8px 24px rgb(0 0 0 / 0.18);
