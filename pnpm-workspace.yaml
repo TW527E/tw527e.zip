@@ -6,3 +6,14 @@ allowBuilds:
   esbuild: true
   # wrangler 在本機跑 Worker 用的執行環境
   workerd: true
+
+# 安全性修補（Dependabot 警示）：間接依賴升到修好的版本。
+# css-what：astro 用的 svgo 4.1.0 還鎖在 7.x，等它換到 ^8 就可以拿掉這行。
+overrides:
+  css-what: ^8.1.0
+  semver: ">=7.8.6 <8"
+  vite: ">=8.3.7 <9"
+  # astro 新版的 WebAssembly 備援編譯器拉進 emnapi 2.0 beta，astro check 用的 astro2tsx 會跟著拿到它而壞掉；
+  # 鎖回 1.x。這只影響沒有原生編譯器的平台（Linux、macOS、Windows 跟 Cloudflare 建置都用原生版）。
+  "@emnapi/core": ^1.11.3
+  "@emnapi/runtime": ^1.11.3
