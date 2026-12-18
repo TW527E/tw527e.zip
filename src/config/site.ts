@@ -13,6 +13,8 @@ export const site = {
   /** 網站開張日（YYYY-MM-DD），不想顯示就設成空字串 */
   since: "2022-04-30",
   repo: "https://github.com/TW527E/tw527e.zip",
+  /** 玻璃、游標和效能監測用的函式庫 */
+  glassRepo: "https://github.com/TW527E/liquid-glass",
   coffee: "https://buymeacoffee.com/TW527E",
   /** 萌國 ICP 備案號 */
   moeIcp: "20220487",
