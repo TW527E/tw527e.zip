@@ -10,12 +10,12 @@ const items = [
 ];
 ---
 
-<section class="panel glass rise" data-refract aria-labelledby="capsule-title">
+<section class="panel lg-glass rise" data-lg-refract aria-labelledby="capsule-title">
   <h2 id="capsule-title" class="panel-title"><Icon name="Hourglass" />時間進度</h2>
   <div class="capsule" id="capsule" data-since={site.since}>
     {
       items.map((item) => (
-        <div class="capsule__item" data-key={item.key} data-cursor>
+        <div class="capsule__item" data-key={item.key} data-lg-cursor>
           <div class="capsule__head">
             <span class="capsule__label">{item.label}</span>
             <span class="capsule__pct" data-pct>–</span>

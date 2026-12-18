@@ -7,7 +7,7 @@ import Icon from "./Icon.astro";
 const github = socialLinks.find((l) => l.name === "GitHub")?.url ?? "https://github.com/";
 ---
 
-<section class="panel projects glass rise" data-refract aria-labelledby="projects-title">
+<section class="panel projects lg-glass rise" data-lg-refract aria-labelledby="projects-title">
   <div class="projects__head">
     <h2 id="projects-title" class="panel-title"><Icon name="Sparkles" />我做的小東西</h2>
     <a class="projects__all" href={`${github}?tab=repositories`} target="_blank" rel="noopener noreferrer">

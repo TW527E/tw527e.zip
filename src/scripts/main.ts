@@ -1,20 +1,24 @@
+import { createLiquidGlass } from "@tw527e/liquid-glass";
 import { site } from "../config/site";
 import { initAvatarEgg } from "./avatar-egg";
 import { initCopyButtons } from "./copy";
-import { initCursor } from "./cursor";
 import { initDanmaku } from "./danmaku";
 import { initGuestbook } from "./guestbook";
-import { initLiquid } from "./liquid";
-import { initOverscroll } from "./overscroll";
-import { initPerf } from "./perf";
-import { initPointerLight } from "./pointer-light";
 
-// 要在 initLiquid 之前：記得是輕量模式的話，一開始就不做折射
-initPerf();
-initLiquid();
-initPointerLight();
-initCursor();
-initOverscroll();
+const brands = (navigator as Navigator & { userAgentData?: { brands: { brand: string }[] } }).userAgentData?.brands;
+createLiquidGlass({
+  // 自動選：Chromium／Firefox 用合成器玻璃（捲動時由瀏覽器直接移動，邊緣不會慢一拍），
+  // Safari 和合成器處理不了的卡片用 WebGL，沒有 WebGL 用 SVG。
+  engine: "auto",
+  maps: "/glass/",
+  // 只有桌面 Chromium 在捲動時持續畫折射。
+  fadeOnScroll: window.matchMedia("(pointer: coarse)").matches || !brands?.some((b) => b.brand === "Chromium"),
+  overscroll: ".page",
+  cursor: { magnetize: false },
+  perf: { storagePrefix: "perf" },
+  // 頁尾的輕量模式按鈕（data-lg-lite-toggle）由函式庫處理
+});
+
 initCopyButtons();
 initAvatarEgg();
 initGuestbook();

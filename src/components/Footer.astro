@@ -8,21 +8,23 @@ const years = year > startYear ? `${startYear}–${year}` : `${startYear}`;
 ---
 
 <footer class="footer">
-  <p class="footer__pill glass glass--clear">
-    <span data-cursor>© {years} {site.name}<span class="latin" lang="en"> {site.nameLatin}</span></span>
-    <span aria-hidden="true">·</span>
+  <p class="footer__pill lg-glass lg-glass--clear">
+    <span class="footer__copy" data-lg-cursor>© {years} {site.name}<span class="latin" lang="en"> {site.nameLatin}</span></span>
+    <span class="footer__copy-sep" aria-hidden="true">·</span>
     <a href={site.repo} target="_blank" rel="noopener noreferrer">原始碼</a>
     <span aria-hidden="true">·</span>
-    <span data-cursor>v{__APP_VERSION__}</span>
+    <a href={site.glassRepo} target="_blank" rel="noopener noreferrer" title="玻璃效果用的函式庫">玻璃函式庫</a>
+    <span aria-hidden="true">·</span>
+    <span data-lg-cursor>v{__APP_VERSION__}</span>
     <span class="footer__icp-sep" aria-hidden="true">·</span>
     <a class="footer__icp" href={`https://icp.gov.moe/?keyword=${site.moeIcp}`} target="_blank" rel="noopener noreferrer">萌ICP备{site.moeIcp}号</a>
   </p>
   <div class="footer__btns">
-    <a class="footer__round glass glass--clear" href={site.coffee} target="_blank" rel="noopener noreferrer" aria-label="請我喝杯咖啡" title="請我喝杯咖啡">
+    <a class="footer__round lg-glass lg-glass--clear" href={site.coffee} target="_blank" rel="noopener noreferrer" aria-label="請我喝杯咖啡" title="請我喝杯咖啡">
       <Icon name="Coffee" />
     </a>
-    <!-- 跑不動會自動換成輕量模式（scripts/perf.ts），被誤判或想省電時可以自己切換 -->
-    <button class="footer__round glass glass--clear" type="button" data-lite-toggle aria-label="輕量模式" aria-pressed="false" title="輕量模式：關">
+    <!-- 由函式庫切換：跑不動會自動換成輕量模式，被誤判或想省電時可以自己切換；關掉後回到自動 -->
+    <button class="footer__round lg-glass lg-glass--clear" type="button" data-lg-lite-toggle data-lg-title-on="輕量模式：開" data-lg-title-off="輕量模式：關" aria-label="輕量模式：關" aria-pressed="false" title="輕量模式：關">
       <Icon name="Feather" />
     </button>
   </div>
@@ -108,8 +110,8 @@ const years = year > startYear ? `${startYear}–${year}` : `${startYear}`;
   }
 
   /* 一行塞不下時：備案號自己一行（前面的點拿掉），圓鈕改上下疊，膠囊拉到跟兩顆圓鈕一樣高
-     ponytail: 斷點是量出來的（一行約要 450px 加左右留白），字型差很多才需要重量 */
-  @media (max-width: 500px) {
+     ponytail: 斷點是量出來的（加了玻璃函式庫連結後，一行約要 540px 加左右留白），字型差很多才需要重量 */
+  @media (max-width: 600px) {
     .footer {
       align-items: stretch;
     }
@@ -125,6 +127,18 @@ const years = year > startYear ? `${startYear}–${year}` : `${startYear}`;
     .footer__icp {
       flex-basis: 100%;
       text-align: center;
+    }
+  }
+
+  /* 再窄一點（360px 手機）：版權自己一行，連結和版本號排第二行，備案號第三行，不讓版本號落單 */
+  @media (max-width: 420px) {
+    .footer__copy {
+      flex-basis: 100%;
+      text-align: center;
+    }
+
+    .footer__copy-sep {
+      display: none;
     }
   }
 </style>

@@ -7,18 +7,18 @@ import CopyButton from "./CopyButton.astro";
 import Icon from "./Icon.astro";
 ---
 
-<section class="panel glass rise" data-refract aria-labelledby="mc-title">
+<section class="panel lg-glass rise" data-lg-refract aria-labelledby="mc-title">
   <h2 id="mc-title" class="panel-title"><Icon name="Pickaxe" />我開的 Minecraft 伺服器</h2>
   <div class="mc">
     <div class="mc__info">
-      <span class="mc__logo" data-cursor>
+      <span class="mc__logo" data-lg-cursor>
         <img src={logo.src} width="64" height="64" alt={`${minecraft.name} 的 Logo`} decoding="async" />
       </span>
       <div class="mc__text">
         <p class="mc__name"><strong lang="en">{minecraft.name}</strong><span>{minecraft.nameZh}</span></p>
         <p class="mc__desc">{minecraft.description}</p>
         <ul class="mc__facts" aria-label="伺服器資訊">
-          {minecraft.facts.map((fact) => <li class="pill" data-cursor>{fact}</li>)}
+          {minecraft.facts.map((fact) => <li class="pill" data-lg-cursor>{fact}</li>)}
         </ul>
       </div>
     </div>

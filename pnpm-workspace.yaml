@@ -1,6 +1,7 @@
 # pnpm 預設不讓套件在安裝時跑腳本，要一個一個允許。
 # 沒列在這裡又需要跑腳本的話，在 CI（Cloudflare 建置）會直接失敗。
 allowBuilds:
+  "@tw527e/liquid-glass@https://codeload.github.com/TW527E/liquid-glass/tar.gz/ffbf5eea95315e78cd3e09c4f70ec1707e07e64b": true
   # Astro / Vite 用的打包工具，安裝時下載對應平台的執行檔
   esbuild: true
   # wrangler 在本機跑 Worker 用的執行環境
