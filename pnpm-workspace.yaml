@@ -8,7 +8,7 @@ allowBuilds:
 
 # 自己的函式庫剛發佈就要用，不等 pnpm 的新版本冷卻期。
 minimumReleaseAgeExclude:
-  - "@tw527e/liquid-glass@0.3.2"
+  - "@tw527e/liquid-glass@0.3.6"
 
 # 安全性修補（Dependabot 警示）：間接依賴升到修好的版本。
 # css-what：astro 用的 svgo 4.1.0 還鎖在 7.x，等它換到 ^8 就可以拿掉這行。

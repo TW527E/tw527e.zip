@@ -1,3 +1,5 @@
 scripts:
   setup: |
     pnpm install --frozen-lockfile
+# Start the agent only after dependencies are installed.
+setupAgentStartupPolicy: wait-for-setup
