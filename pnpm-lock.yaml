@@ -174,8 +174,8 @@ importers:
   .:
     dependencies:
       '@tw527e/liquid-glass':
-        specifier: ^0.3.2
-        version: 0.3.2
+        specifier: ^0.3.6
+        version: 0.3.6
       astro:
         specifier: ^7.4.7
         version: 7.5.2(esbuild@0.28.2)(yaml@2.9.1)
@@ -1090,8 +1090,8 @@ packages:
   '@speed-highlight/core@1.2.24':
     resolution: {integrity: sha512-qeW2e1l78afw8VhRPfPQ1Gjj+KU5XFQ/OFV5ti6eTa9bruO7mJyZtA4vw0ofqmA3tKCkROE9xLk3VZoeRc98nw==}
 
-  '@tw527e/liquid-glass@0.3.2':
-    resolution: {integrity: sha512-lzVw1fBzbb9lfhl3zEldZy7skPLGTKv+SRfNDiBXtvdJ23paynOzvwjvimY0DI9EAMeFMiklAdybwmIyvivEGQ==}
+  '@tw527e/liquid-glass@0.3.6':
+    resolution: {integrity: sha512-MgqAS+yS2NypGUkKN8cJyKfj7HHuaJgtQOOhYwxJC4tS9KluKhkMlFmlyFD/E6WYsHkPK4KVJb2KN2bnpkX2uQ==}
 
   '@tybys/wasm-util@0.10.4':
     resolution: {integrity: sha512-W3c4gRigFS0T/Ma4qIYF3GDAc5AQdHb1yL5znJT1Zv1YaD9Kitx656wBjvr19qbiosmZT8lWDM5BEMynUqX65A==}
@@ -2844,7 +2844,7 @@ snapshots:
 
   '@speed-highlight/core@1.2.24': {}
 
-  '@tw527e/liquid-glass@0.3.2': {}
+  '@tw527e/liquid-glass@0.3.6': {}
 
   '@tybys/wasm-util@0.10.4':
     dependencies:
